@@ -8,12 +8,13 @@
 - Its first half is done: the container image, `/health` and the guide's page, released as 0.2.0.
 - Its second half, a company deploying it from its own repository, is in that company's hands.
 
-**0.3.1 is released** (2026-10-26): on PyPI and as the image `ghcr.io/alexeiveselov92/repo-reader-mcp:0.3.1`
-(amd64 and arm64, manifest `sha256:56c97d192bba…`, also tagged `sha-d8f4771`), every workflow green. The published
-image, run locally as a deployment runs it: `GET /mcp` with the token `405` in 1 ms, without it `401`; `POST`
-`initialize` 2 ms, `read_file` 36 ms.
+**0.3.2 was released on 29 December 2026** from `7a2f936` as [a Python package](https://pypi.org/project/repo-reader-mcp/0.3.2/)
+and `ghcr.io/alexeiveselov92/repo-reader-mcp:0.3.2` (index `sha256:c90913faddd4…`).
+[The package workflow](https://github.com/alexeiveselov92/repo-reader-mcp/actions/runs/52518728019)
+and [the image workflow](https://github.com/alexeiveselov92/repo-reader-mcp/actions/runs/52518727941) passed.
+The workflow tested the published image on linux/amd64 and linux/arm64.
 
-## 0.3.2 · Lower memory use on the first mirror sync
+## Lower memory use on the first mirror sync
 
 `Mirror._served_at` yields each file's object ID and path to `ensure` as it processes each tip. Repositories
 with many branches used to keep a list of every file on every tip, including unchanged files and excluded paths.
@@ -49,14 +50,16 @@ No configuration change is needed.
 ## How it was verified
 
 - All 336 tests passed on macOS and Linux. Ruff lint and format checks passed. The guide built.
-- The locally built linux/arm64 image passed `.github/scripts/try-image.sh`, including a real `read_file` call.
+- The PyPI wheel and source distribution matched their published hashes and the tagged Python sources. The
+  wheel imported in a fresh environment. The published linux/arm64 image passed `.github/scripts/try-image.sh`.
 - Earlier refuting reviews and their findings are in `dev/DECISIONS.md`.
 
 ## Next step
 
-The package metadata, lockfile and image examples are ready for 0.3.2. After CI passes on `main`, tag that
-commit with `v0.3.2`. Verify the PyPI distributions and both architectures of the published image before
-upgrading an installation. Check the first sync with an empty cache.
+The [website workflow](https://github.com/alexeiveselov92/repo-reader-mcp/actions/runs/52518319220)
+built and pushed the docs image. Its dispatch to pipelab returned HTTP 401. The maintainer should check
+`PIPELAB_DISPATCH_TOKEN` and rerun the notification after access is restored. The package and server image
+use separate workflows.
 
 ## Don't
 
