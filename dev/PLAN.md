@@ -80,6 +80,7 @@ with something visible: a real agent answering through the server.
       after leaving out commits whose message holds a secret.
 - [x] 0.3.1, 2026-10-26 — a GET of `/mcp` answered `405` at once (no stream), asked by a company's MCP gateway; the
       image's CI try holds every image to it.
+- [ ] 0.3.2 — publish the mirror memory fix on PyPI and GHCR and verify the published image.
 - [ ] Docs for agents and for people who run it, completed by what the first deployment teaches; the next versions.
 
 ## Later

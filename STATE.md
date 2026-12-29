@@ -13,7 +13,7 @@
 image, run locally as a deployment runs it: `GET /mcp` with the token `405` in 1 ms, without it `401`; `POST`
 `initialize` 2 ms, `read_file` 36 ms.
 
-## Unreleased · Lower memory use on the first mirror sync
+## 0.3.2 · Lower memory use on the first mirror sync
 
 `Mirror._served_at` yields each file's object ID and path to `ensure` as it processes each tip. Repositories
 with many branches used to keep a list of every file on every tip, including unchanged files and excluded paths.
@@ -54,9 +54,9 @@ No configuration change is needed.
 
 ## Next step
 
-The maintainer can release the fix by updating `version` in `pyproject.toml`, running `uv lock`, updating the
-guide's image examples and the changelog, and tagging a green commit on `main` with `v<version>`. A tag publishes
-both the package and the image. Installations can then pin the new image and verify a sync with an empty cache.
+The package metadata, lockfile and image examples are ready for 0.3.2. After CI passes on `main`, tag that
+commit with `v0.3.2`. Verify the PyPI distributions and both architectures of the published image before
+upgrading an installation. Check the first sync with an empty cache.
 
 ## Don't
 
