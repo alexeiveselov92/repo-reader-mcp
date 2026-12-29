@@ -41,6 +41,10 @@ only). For each repository it:
    or tag that `refs` doesn't name is not kept;
 3. fetches the contents of the served files at the tips that moved.
 
+On the first sync, many branches and tags can share most of their files. The server filters one tip's file list
+at a time and keeps a single set of content IDs to check. A file that appears unchanged on many branches adds
+just one ID to that set.
+
 The first sync makes the mirror; until it is done, the repository answers that it is being mirrored — ask again in a
 minute. A mirror appears complete or not at all: a first sync that fails leaves nothing behind, and the server tries
 again at the next one. When a later sync fails, the server goes on serving the mirror as it was, and `list_repos` says

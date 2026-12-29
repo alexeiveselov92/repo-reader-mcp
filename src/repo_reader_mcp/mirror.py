@@ -244,10 +244,9 @@ class Mirror:
                 odd.append(name)
         return odd
 
-    def _served_at(self, work: Path, tips: Iterable[str]) -> list[tuple[str, str]]:
-        """The contents (object, path) of the files at some commits — before include / exclude, which `ensure`
-        applies. Paths are always from a commit's root (a tag of a folder would list paths from inside it)."""
-        found = []
+    def _served_at(self, work: Path, tips: Iterable[str]) -> Iterator[tuple[str, str]]:
+        """Yield (object, path) pairs one tip at a time so `ensure` can filter them as they arrive.
+        Paths are always from a commit's root (a tag of a folder would list paths from inside it)."""
         for tip in sorted(set(tips)):
             try:
                 out = self._git(work, "ls-tree", "-r", "-z", "--full-tree", f"{tip}^{{commit}}", limit=LIST_BYTES)
@@ -259,8 +258,7 @@ class Mirror:
                 meta, _, path = record.partition("\t")
                 parts = meta.split(" ")
                 if len(parts) == 3 and parts[1] == "blob":
-                    found.append((parts[2], path))
-        return found
+                    yield parts[2], path
 
     def sync(self) -> str:
         """Bring the mirror up to date with its host — make it on the first call — and say what changed."""
