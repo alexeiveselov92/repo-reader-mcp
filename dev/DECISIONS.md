@@ -388,3 +388,9 @@ It sits **inside** the bearer token: before the token, nothing is answered beyon
 stream. The same change is made in the sibling server, under a parallel name. The SDK's own answer was not patched:
 its newer-protocol path already answers `405`, and the next SDK may fix the older one — the layer then costs nothing.
 
+## 2026-12-29 · Filter mirror files one tip at a time
+
+On a first sync, keeping every (object, path) pair from every tip duplicates unchanged files across branches.
+`Mirror._served_at` now yields pairs directly to `ensure`. Each path still goes through the same filter before
+its content ID enters the set. The same content can occur at both an excluded path and a served path. Checking
+only the first occurrence of an ID could miss a file the mirror should fetch.

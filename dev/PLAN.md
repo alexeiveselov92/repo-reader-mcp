@@ -63,6 +63,7 @@ with something visible: a real agent answering through the server.
       orchestrator; the guide's page on running it in a container and behind an MCP gateway. — ✅ 2026-10-24: run
       read-only against a real https mirror and a mounted repository; published with 0.2.0 (amd64, arm64), the
       published image tried by CI on both.
+- [x] Filter files one tip at a time during a mirror sync so branches that share files need less memory. ✅ 2026-12-29
 - [ ] Proved by a company applying it in its own repositories — its configuration, guidance and deployment kept
       there, never here. What it needs that the server lacks comes back as general requirements, shown with made-up
       examples. (pipelab hosts the docs site only, not an instance.)

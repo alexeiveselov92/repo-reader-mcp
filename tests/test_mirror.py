@@ -65,6 +65,32 @@ def test_a_first_sync_makes_a_partial_mirror(remote, tmp_path):
     assert mirror.sync() == "up to date"
 
 
+def test_sync_filters_each_tip_before_listing_the_next(remote, tmp_path, monkeypatch):
+    """Building a list of every file on every branch before filtering can exhaust memory on the first sync."""
+    refs = ["main", "feature/discounts"]
+    cart = "src/shop/cart.py"
+    mirror = mirror_of(mirrored(f"file://{remote}", tmp_path / "mirrors", refs=refs, include=[cart]))
+    events = []
+    run = mirror._git
+    allows = mirror.config.matcher.allows
+
+    def recording_git(work, *args, **kwargs):
+        if args[0] == "ls-tree":
+            events.append("list")
+        return run(work, *args, **kwargs)
+
+    def recording_filter(path):
+        if path == cart:
+            events.append("filter")
+        return allows(path)
+
+    monkeypatch.setattr(mirror, "_git", recording_git)
+    monkeypatch.setattr(mirror.config.matcher, "allows", recording_filter)
+    mirror.sync()
+    assert events == ["list", "filter", "list", "filter"]
+    assert blobs_in(mirror.git_dir) == {git(remote, "rev-parse", f"{ref}:{cart}") for ref in refs}
+
+
 async def test_tools_read_a_mirror_as_they_read_the_repository_itself(remote, tmp_path):
     """Every reading tool answers the same about the mirror as about the repository it mirrors — older commits, whose
     contents the mirror fetches when they are first read, included."""

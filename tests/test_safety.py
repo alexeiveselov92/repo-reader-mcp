@@ -655,7 +655,7 @@ def test_a_tag_of_a_folder_or_of_a_file_s_contents_is_not_kept(served, tmp_path,
     monkeypatch.setattr(mirror_module, "maintain", real)
     # And the files of what the sync reads are always listed from a commit's root — never from inside a folder.
     folder = git(remote, "rev-parse", f"{shop[1]['settings']}^{{tree}}")
-    assert mirror._served_at(mirror.git_dir, [folder]) == []
+    assert list(mirror._served_at(mirror.git_dir, [folder])) == []
 
 
 def test_two_configurations_never_share_a_mirror(tmp_path, monkeypatch):
